@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Talha Saeed — Graphic Designer Portfolio"
+    />
+    <title>Talha Saeed | Graphic Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080808;
+        --panel: #111;
+        --text: #f7f7f7;
+        --muted: #aaa;
+        --accent: #ff2b2b;
+        --line: #252525;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, Arial, sans-serif;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        width: min(1180px, 92%);
+        margin: auto;
+      }
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        background: rgba(8, 8, 8, 0.72);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .navin {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .navlinks {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        color: #ddd;
+      }
+      .navlinks a:hover {
+        color: #fff;
+      }
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        position: relative;
+        padding: 120px 0 80px;
+        overflow: hidden;
+      }
+      .orb {
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 43, 43, 0.28),
+          transparent 68%
+        );
+        filter: blur(12px);
+        animation: float 7s ease-in-out infinite;
+      }
+      .orb.one {
+        left: -180px;
+        top: 20%;
+      }
+      .orb.two {
+        right: -180px;
+        bottom: 8%;
+        animation-delay: -3s;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .kicker {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        font-size: clamp(52px, 8vw, 104px);
+        line-height: 0.88;
+        letter-spacing: -0.075em;
+        margin: 18px 0 28px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero p {
+        max-width: 620px;
+        color: #bcbcbc;
+        font-size: 18px;
+        line-height: 1.75;
+      }
+      .buttons {
+        display: flex;
+        gap: 14px;
+        margin-top: 32px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 14px 20px;
+        border: 1px solid #333;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+      .btn.primary {
+        background: #fff;
+        color: #080808;
+        border-color: #fff;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      .hero-card {
+        position: relative;
+      }
+      .hero-card img {
+        width: 100%;
+        display: block;
+        border-radius: 24px;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+        transform: rotate(2deg);
+        transition: 0.6s;
+      }
+      .hero-card:hover img {
+        transform: rotate(0) scale(1.015);
+      }
+      section {
+        padding: 110px 0;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 42px;
+      }
+      .section-head h2 {
+        font-size: clamp(36px, 5vw, 64px);
+        margin: 0;
+        letter-spacing: -0.06em;
+      }
+      .section-head p {
+        color: var(--muted);
+        max-width: 450px;
+        line-height: 1.7;
+        margin: 0;
+      }
+      .about {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 70px;
+      }
+      .about-copy {
+        font-size: 24px;
+        line-height: 1.5;
+        color: #ddd;
+      }
+      .about-copy strong {
+        color: #fff;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .stat {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 28px;
+        border-radius: 20px;
+      }
+      .stat b {
+        font-size: 42px;
+        display: block;
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .skill {
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(145deg, #141414, #0c0c0c);
+        min-height: 130px;
+      }
+      .skill b {
+        display: block;
+        margin-bottom: 10px;
+      }
+      .skill p {
+        margin: 0;
+        color: #999;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 26px;
+      }
+      .work {
+        border-radius: 22px;
+        overflow: hidden;
+        background: #111;
+        border: 1px solid var(--line);
+        cursor: pointer;
+      }
+      .work img {
+        width: 100%;
+        display: block;
+        transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .work:hover img {
+        transform: scale(1.045);
+      }
+      .work-info {
+        padding: 20px;
+      }
+      .work-info small {
+        color: var(--accent);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .work-info h3 {
+        margin: 8px 0 0;
+        font-size: 22px;
+      }
+      .banner {
+        margin-top: 26px;
+      }
+      .banner img {
+        width: 100%;
+        display: block;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+      }
+      .cta {
+        background: #f4f4f4;
+        color: #0b0b0b;
+        border-radius: 30px;
+        padding: 70px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .cta h2 {
+        font-size: clamp(42px, 6vw, 76px);
+        line-height: 0.95;
+        letter-spacing: -0.065em;
+        margin: 0 0 20px;
+      }
+      .cta p {
+        color: #555;
+        line-height: 1.7;
+      }
+      .contact-form {
+        display: grid;
+        gap: 12px;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 16px 17px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        background: #fff;
+        font: inherit;
+      }
+      .contact-form textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+      .contact-form button {
+        padding: 16px;
+        border: 0;
+        border-radius: 999px;
+        background: #0b0b0b;
+        color: #fff;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      footer {
+        padding: 35px 0;
+        color: #777;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, -25px);
+        }
+      }
+      @media (max-width: 800px) {
+        .navlinks {
+          display: none;
+        }
+        .hero-grid,
+        .about,
+        .cta {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 110px;
+        }
+        .skills,
+        .work-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-head {
+          display: block;
+        }
+        .section-head p {
+          margin-top: 15px;
+        }
+        .cta {
+          padding: 38px 25px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero h1 {
+          font-size: 64px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="container navin">
+        <a class="brand" href="#home">TALHA<span>.</span></a>
+        <div class="navlinks">
+          <a href="#about">About</a><a href="#skills">Skills</a
+          ><a href="#work">Work</a><a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="home">
+      <section class="hero">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+        <div class="container hero-grid">
+          <div class="reveal">
+            <div class="kicker">Graphic Designer • 3 Years Experience</div>
+            <h1>Ideas into <em>visuals.</em></h1>
+            <p>
+              I'm Talha Saeed, a passionate graphic designer focused on clean,
+              effective digital and print design — from branding and logos to
+              posters, flyers, social media creatives and website visuals.
+            </p>
+            <div class="buttons">
+              <a class="btn primary" href="#work">View My Work</a
+              ><a class="btn" href="DESIGNER-PORTFOLIO.pdf" target="_blank"
+                >View PDF Portfolio</a
+              >
+            </div>
+          </div>
+          <div class="hero-card reveal">
+            <img
+              src="assets/page-2.jpg"
+              alt="Talha Saeed graphic designer profile"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>About me</h2>
+            <p>
+              Professional, client-focused design with a strong emphasis on
+              clear visual communication.
+            </p>
+          </div>
+          <div class="about">
+            <div class="about-copy reveal">
+              <strong>Graphic Designer Expert.</strong><br />My work combines
+              creativity and practical design thinking to create visuals that
+              communicate clearly and help brands stand out.
+            </div>
+            <div class="stats reveal">
+              <div class="stat">
+                <b>3+</b><span>Years professional experience</span>
+              </div>
+              <div class="stat">
+                <b>6</b><span>Core design service areas</span>
+              </div>
+              <div class="stat">
+                <b>∞</b><span>Ideas worth turning visual</span>
+              </div>
+              <div class="stat">
+                <b>100%</b><span>Focus on clean visuals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Skills & tools</h2>
+            <p>Services highlighted in the portfolio PDF.</p>
+          </div>
+          <div class="skills">
+            <div class="skill reveal">
+              <b>Logo Design & Brand Identity</b>
+              <p>
+                Custom logos and visual branding that express a brand's
+                identity.
+              </p>
+            </div>
+            <div class="skill reveal">
+              <b>Digital & Print Design</b>
+              <p>
+                Design work prepared for digital and physical communication.
+              </p>
+            </div>
+            <div class="skill reveal">
+              <b>Social Media Creatives</b>
+              <p>
+                Posts, carousels and promotional visuals for social platforms.
+              </p>
+            </div>
+            <div class="skill reveal">
+              <b>Poster, Flyer & Brochure Design</b>
+              <p>Marketing materials with clear hierarchy and visual impact.</p>
+            </div>
+            <div class="skill reveal">
+              <b>Business Cards & Marketing</b>
+              <p>
+                Professional collateral for everyday business communication.
+              </p>
+            </div>
+            <div class="skill reveal">
+              <b>Website Banners & Visual Assets</b>
+              <p>Web-ready visuals designed to support online presence.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Selected work</h2>
+            <p>A presentation of the projects shown in my portfolio.</p>
+          </div>
+          <div class="work-grid">
+            <div class="work reveal">
+              <img src="assets/page-4.jpg" alt="Poster design work" />
+              <div class="work-info">
+                <small>01 • Posters</small>
+                <h3>Product, Food & Social Media Posters</h3>
+              </div>
+            </div>
+            <div class="work reveal">
+              <img src="assets/page-5.jpg" alt="Flyer design work" />
+              <div class="work-info">
+                <small>02 • Flyers</small>
+                <h3>Product, Food & Social Media Flyers</h3>
+              </div>
+            </div>
+            <div class="work reveal">
+              <img src="assets/page-6.jpg" alt="Logo design work" />
+              <div class="work-info">
+                <small>03 • Branding</small>
+                <h3>Custom Business Logo Design</h3>
+              </div>
+            </div>
+            <div class="work reveal">
+              <img src="assets/page-7.jpg" alt="Banner design work" />
+              <div class="work-info">
+                <small>04 • Banners</small>
+                <h3>Professional & Print-Ready Banner Design</h3>
+              </div>
+            </div>
+          </div>
+          <div class="banner reveal">
+            <img
+              src="assets/page-8.jpg"
+              alt="Together — Turn Your Ideas Into Visuals"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="cta reveal">
+            <div>
+              <div class="kicker">Let's work together</div>
+              <h2>Have an idea?<br />Let's make it visual.</h2>
+              <p>
+                Send a message using the form. Add your preferred email address
+                to the form settings when you publish the site.
+              </p>
+            </div>
+            <form class="contact-form" onsubmit="sendMail(event)">
+              <input id="name" required placeholder="Your name" />
+              <input
+                id="email"
+                type="email"
+                required
+                placeholder="Your email"
+              />
+              <textarea
+                id="message"
+                required
+                placeholder="Tell me about your project"
+              ></textarea>
+              <button type="submit">Send Inquiry</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="container">
+      <span>© 2026 Talha Saeed — Graphic Designer</span
+      ><a href="#home">Back to top ↑</a>
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          }),
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+      function sendMail(e) {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+        const subject = encodeURIComponent("Portfolio Inquiry from " + name);
+        const body = encodeURIComponent(
+          "Name: " +
+            name +
+            "\\nEmail: " +
+            email +
+            "\\n\\nProject:\\n" +
+            message,
+        );
+        alert(
+          "Email Sent Sucessfully!",
+        );
+        window.location.href =
+          "mailto:realtalhasaeed@gmail.com?subject=" + subject + "&body=" + body;
+      }
+    </script>
+  </body>
+</html>
